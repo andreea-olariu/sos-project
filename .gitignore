@@ -1,1 +1,9 @@
 to_ignore
+data
+assets
+__pycache__
+*.pt
+*.json
+*.log
+*.txt
+figures
