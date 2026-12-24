@@ -13,10 +13,8 @@ NUM_CHANNELS = NUM_IMAGE_CHANNELS + NUM_CLASSES + NUM_HIDDEN_CHANNELS
 IMAGE_END = NUM_IMAGE_CHANNELS
 CLASS_END = IMAGE_END + NUM_CLASSES
 
-
 ALIVE_THRESHOLD = 0.1
 ALIVE_DILATION = 1
-
 
 UPDATE_HIDDEN_WIDTH = 64
 FIRE_RATE = 0.5
@@ -29,5 +27,7 @@ SEED = 42
 DEVICE = "cuda"
 
 EVAL_STEPS = (8, 16, 32, 64)
-CHECKPOINT_PATH = "nca_baseline.pt"
-RESULTS_PATH = "baseline_results.json"
+CHECKPOINT_PATH = "./results/nca_baseline.pt"
+RESULTS_PATH = "./results/baseline_results.json"
+
+EMNIST_BALANCED_MAPPING_PATH = "./data/emnist-balanced-mapping.txt"

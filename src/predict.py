@@ -10,6 +10,7 @@ from src.constants import (
     DEVICE,
     GRID_SIZE,
     NUM_STEPS,
+    EMNIST_BALANCED_MAPPING_PATH
 )
 from src.metrics import collective_logits, consensus_fraction
 from src.nca import NCA
@@ -33,7 +34,7 @@ def load_model(checkpoint: str) -> NCA:
 
 label_mappings = {}
 
-with open("emnist-balanced-mapping.txt", "r") as f:
+with open(EMNIST_BALANCED_MAPPING_PATH, "r") as f:
     lines = f.readlines()
     for line in lines:
         line = line.strip()

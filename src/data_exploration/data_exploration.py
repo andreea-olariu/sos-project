@@ -1,12 +1,15 @@
 import os
 import random
 import string
+import json
 
-import torchvision
-import torchvision.transforms as transforms
 import torch
-
+import torchvision.transforms as transforms
+import torchvision.datasets as datasets
 import matplotlib.pyplot as plt
+
+from src.constants import EMNIST_BALANCED_MAPPING_PATH
+
 
 transform = transforms.Compose(
     [
@@ -14,10 +17,13 @@ transform = transforms.Compose(
     ]
 )
 
-assets_folder = os.path.join(os.path.dirname(__file__), "assets")
+assets_folder = os.path.join(".", "assets")
+result_folder = os.path.join(".", "results")
+results_stats_path = os.path.join(".", "results", "stats.json")
+
 label_mappings = {}
 
-with open("emnist-balanced-mapping.txt", "r") as f:
+with open(EMNIST_BALANCED_MAPPING_PATH, "r") as f:
     lines = f.readlines()
     for line in lines:
         line = line.strip()
@@ -25,12 +31,30 @@ with open("emnist-balanced-mapping.txt", "r") as f:
         label_mappings[int(label)] = character
 
 
+def dataset_stats(dataset):
+    class_stats = {}
+    image_resolutions = {}
+
+    for item in dataset:
+        label = item[1]
+        if label not in class_stats:
+            class_stats[label] = 0
+        class_stats[label] += 1
+
+        image = item[0]
+        resolution = str(image.shape[1:])  # Get the resolution (height, width)
+        if resolution not in image_resolutions:
+            image_resolutions[resolution] = 0
+        image_resolutions[resolution] += 1
+
+    return class_stats, image_resolutions
+
 if __name__ == "__main__":
-    train_dataset = torchvision.datasets.EMNIST(
+    train_dataset = datasets.EMNIST(
         root="./data", split="balanced", train=True, download=True, transform=transform
     )
 
-    test_dataset = torchvision.datasets.EMNIST(
+    test_dataset = datasets.EMNIST(
         root="./data",
         split="balanced",
         train=False,
@@ -38,34 +62,26 @@ if __name__ == "__main__":
         transform=transform,
     )
 
-    print(len(train_dataset))
-    class_stats = {}
-    for i in range(10):
-        image, label = train_dataset[i]
-        actual_label = chr(int(label_mappings[label]))
-        # print(f"Image shape: {image.shape}, Label: {actual_label}")
+    results_json = {}
 
-        if actual_label not in class_stats:
-            class_stats[actual_label] = 0
+    results_json["train_dataset_size"] = len(train_dataset)
+    results_json["test_dataset_size"] = len(test_dataset)
 
-        image = torch.rot90(image, k=1, dims=(-1, -2)) 
-        image = torch.flip(image, dims=(-1,))         
+    train_class_stats, train_image_resolutions = dataset_stats(train_dataset)
+    test_class_stats, test_image_resolutions = dataset_stats(test_dataset)
 
-        fig, ax = plt.subplots()
-        ax.imshow(image.squeeze(), cmap="gray")
+    results_json["train_class_stats"] = train_class_stats
+    results_json["test_class_stats"] = test_class_stats
+    results_json["train_image_resolutions"] = train_image_resolutions
+    results_json["test_image_resolutions"] = test_image_resolutions
 
-        ticks = [i - 0.5 for i in range(29)]
-        ax.set_xticks(ticks)
-        ax.set_yticks(ticks)
-        ax.grid(color="red", linewidth=0.4)
-        ax.tick_params(left=False, bottom=False, labelleft=False, labelbottom=False)
+    json.dump(results_json, open(results_stats_path, "w"), indent=4)
 
-        if actual_label == "Q":
-            for row in range(28):
-                for col in range(28):
-                    letter = random.choice(string.ascii_letters)
-                    ax.text(col, row, 'Q', ha="center", va="center",
-                            fontsize=5, color="blue")
+    len_labels = len(train_class_stats)
+    plt.bar(list(train_class_stats.keys()), list(train_class_stats.values()),  label="Train")
+    plt.savefig(os.path.join(result_folder, "train_class_distribution.png"))
+    plt.close()
 
-        fig.savefig(os.path.join(assets_folder, f"image_{i}.png"))
-        plt.close(fig)
+    plt.bar(list(test_class_stats.keys()), list(test_class_stats.values()),  label="Test")
+    plt.savefig(os.path.join(result_folder, "test_class_distribution.png"))
+    plt.close()
