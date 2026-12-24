@@ -2,7 +2,7 @@ import torch
 from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 
-from constants import BATCH_SIZE, DATA_ROOT, EMNIST_SPLIT, NUM_WORKERS
+from src.constants import BATCH_SIZE, DATA_ROOT, EMNIST_SPLIT, NUM_WORKERS
 
 
 def fix_orientation(image: torch.Tensor) -> torch.Tensor:

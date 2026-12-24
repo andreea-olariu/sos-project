@@ -4,15 +4,15 @@ import torch
 from PIL import Image
 from torchvision import transforms
 
-from grid import GridState
-from constants import (
+from src.grid import GridState
+from src.constants import (
     CHECKPOINT_PATH,
     DEVICE,
     GRID_SIZE,
     NUM_STEPS,
 )
-from metrics import collective_logits, consensus_fraction
-from nca import NCA
+from src.metrics import collective_logits, consensus_fraction
+from src.nca import NCA
 
 
 def load_image(path: str, invert: bool) -> torch.Tensor:

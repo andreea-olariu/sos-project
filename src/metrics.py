@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 
-from grid import GridState
+from src.grid import GridState
 
 
 def collective_logits(state: GridState) -> torch.Tensor:

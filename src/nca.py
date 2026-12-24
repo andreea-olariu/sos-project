@@ -4,8 +4,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from grid import GridState
-from constants import FIRE_RATE, NUM_CHANNELS, UPDATE_HIDDEN_WIDTH
+from src.grid import GridState
+from src.constants import FIRE_RATE, NUM_CHANNELS, UPDATE_HIDDEN_WIDTH
 
 
 def _perception_filters(num_channels: int) -> torch.Tensor:

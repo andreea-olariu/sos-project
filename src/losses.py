@@ -1,7 +1,7 @@
 import torch
 import torch.nn.functional as F
 
-from grid import GridState
+from src.grid import GridState
 
 
 def nca_loss(state: GridState, labels: torch.Tensor) -> torch.Tensor:

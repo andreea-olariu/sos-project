@@ -4,7 +4,7 @@ import torch
 import torch.nn.functional as F
 
 
-from constants import (
+from src.constants import (
     ALIVE_DILATION,
     ALIVE_THRESHOLD,
     CLASS_END,

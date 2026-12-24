@@ -4,7 +4,7 @@ import json
 import torch
 
 from grid import GridState
-from constants import (
+from src.constants import (
     CHECKPOINT_PATH,
     DEVICE,
     EPOCHS,
@@ -15,15 +15,15 @@ from constants import (
     RESULTS_PATH,
     SEED,
 )
-from data import get_loaders
-from losses import nca_loss
-from metrics import (
+from src.data import get_loaders
+from src.losses import nca_loss
+from src.metrics import (
     cell_correct_fraction,
     collective_correct,
     consensus_fraction,
     count_parameters,
 )
-from nca import NCA
+from src.nca import NCA
 
 
 def train_epoch(model, loader, optimizer, max_batches=None) -> float:
